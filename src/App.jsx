@@ -10,12 +10,16 @@ import Product from './pages/Product.jsx'
 import Contact from './pages/Contact.jsx'
 import Cart from './pages/Cart.jsx'
 import Collection from './pages/Collection.jsx'
+import Aisha from './pages/Aisha.jsx' // Import Aisha component
+import AdminPanel from './pages/AdminPanel.jsx'; // Import AdminPanel component
+import Signup from './pages/Signup.jsx'; // Import Signup component
+import ProtectedRoute from './components/ProtectedRoute.jsx'; // Import ProtectedRoute component
 
 const App = () => {
   return (
 
     
-    <div>
+    <div className="min-h-screen flex flex-col font-sans bg-gray-50">
 
 <Navbar/>
       <Routes>
@@ -25,10 +29,14 @@ const App = () => {
         <Route path='/login' element={<Login />} />
         <Route path='/order' element={<Order />} />
         <Route path='/placeorder' element={<PlaceOrder />} />
-        <Route path='/product' element={<Product />} />
         <Route path='/contact' element={<Contact />} />
         <Route path='/cart' element={<Cart />} />
         <Route path='/collection' element={<Collection />} />
+        <Route path='/product/:id' element={<Aisha />} /> {/* Dynamic route for Aisha page */}
+        <Route element={<ProtectedRoute allowedRoles={['admin']} />}>
+          <Route path='/admin' element={<AdminPanel />} /> {/* Admin panel route */}
+        </Route>
+        <Route path='/signup' element={<Signup />} /> {/* Signup page route */}
 
       </Routes>
     </div>

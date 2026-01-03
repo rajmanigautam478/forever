@@ -1,17 +1,18 @@
-import { createContext, useState } from "react";
-import { products } from "../assets/assets";
+import { createContext, useState, useContext } from "react"; // Added useContext
+import { ShopContext } from "./ShopContext"; // Import ShopContext
 
 export const CollectionContext = createContext();
 
 const CollectionProvider = ({ children }) => {
-  const [search, setSearch] = useState("");
+  const { allProducts, searchQuery } = useContext(ShopContext); // Get allProducts and global searchQuery
+
   const [category, setCategory] = useState([]);
   const [subCategory, setSubCategory] = useState([]);
 
-  const filteredProducts = products.filter((item) => {
+  const filteredProducts = allProducts.filter((item) => { // Use allProducts
     const matchSearch =
-      search === "" ||
-      item.name.toLowerCase().includes(search.toLowerCase());
+      searchQuery === "" ||
+      item.name.toLowerCase().includes(searchQuery.toLowerCase().trim());
 
     const matchCategory =
       category.length === 0 || category.includes(item.category);
@@ -23,12 +24,11 @@ const CollectionProvider = ({ children }) => {
     return matchSearch && matchCategory && matchSubCategory;
   });
 
+
   return (
     <CollectionContext.Provider
       value={{
         filteredProducts,
-        search,
-        setSearch,
         category,
         setCategory,
         subCategory,
@@ -41,3 +41,7 @@ const CollectionProvider = ({ children }) => {
 };
 
 export default CollectionProvider;
+
+
+
+

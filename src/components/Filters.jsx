@@ -18,35 +18,38 @@ const Filters = () => {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 p-4 bg-white rounded-lg shadow-sm">
 
       {/* CATEGORY FILTER */}
       <div>
-        <h3 className="font-semibold text-lg mb-3">CATEGORIES</h3>
+        <h3 className="font-bold text-xl mb-4 text-gray-800">CATEGORIES</h3>
 
-        <label className="flex items-center gap-2 mb-2 cursor-pointer">
+        <label className="flex items-center gap-3 mb-3 cursor-pointer text-gray-700">
           <input
             type="checkbox"
             checked={category.includes("Men")}
             onChange={() => toggle("Men", category, setCategory)}
+            className="form-checkbox h-5 w-5 text-blue-600 rounded focus:ring-blue-500 transition duration-150 ease-in-out"
           />
           Men
         </label>
 
-        <label className="flex items-center gap-2 mb-2 cursor-pointer">
+        <label className="flex items-center gap-3 mb-3 cursor-pointer text-gray-700">
           <input
             type="checkbox"
             checked={category.includes("Women")}
             onChange={() => toggle("Women", category, setCategory)}
+            className="form-checkbox h-5 w-5 text-blue-600 rounded focus:ring-blue-500 transition duration-150 ease-in-out"
           />
           Women
         </label>
 
-        <label className="flex items-center gap-2 cursor-pointer">
+        <label className="flex items-center gap-3 cursor-pointer text-gray-700">
           <input
             type="checkbox"
             checked={category.includes("Kids")}
             onChange={() => toggle("Kids", category, setCategory)}
+            className="form-checkbox h-5 w-5 text-blue-600 rounded focus:ring-blue-500 transition duration-150 ease-in-out"
           />
           Kids
         </label>
@@ -54,31 +57,34 @@ const Filters = () => {
 
       {/* SUB CATEGORY FILTER */}
       <div>
-        <h3 className="font-semibold text-lg mb-3">TYPE</h3>
+        <h3 className="font-bold text-xl mb-4 text-gray-800">TYPE</h3>
 
-        <label className="flex items-center gap-2 mb-2 cursor-pointer">
+        <label className="flex items-center gap-3 mb-3 cursor-pointer text-gray-700">
           <input
             type="checkbox"
             checked={subCategory.includes("Topwear")}
             onChange={() => toggle("Topwear", subCategory, setSubCategory)}
+            className="form-checkbox h-5 w-5 text-blue-600 rounded focus:ring-blue-500 transition duration-150 ease-in-out"
           />
           Topwear
         </label>
 
-        <label className="flex items-center gap-2 mb-2 cursor-pointer">
+        <label className="flex items-center gap-3 mb-3 cursor-pointer text-gray-700">
           <input
             type="checkbox"
             checked={subCategory.includes("Bottomwear")}
             onChange={() => toggle("Bottomwear", subCategory, setSubCategory)}
+            className="form-checkbox h-5 w-5 text-blue-600 rounded focus:ring-blue-500 transition duration-150 ease-in-out"
           />
           Bottomwear
         </label>
 
-        <label className="flex items-center gap-2 cursor-pointer">
+        <label className="flex items-center gap-3 cursor-pointer text-gray-700">
           <input
             type="checkbox"
             checked={subCategory.includes("Winterwear")}
             onChange={() => toggle("Winterwear", subCategory, setSubCategory)}
+            className="form-checkbox h-5 w-5 text-blue-600 rounded focus:ring-blue-500 transition duration-150 ease-in-out"
           />
           Winterwear
         </label>

@@ -1,11 +1,12 @@
-import { createContext } from "react";
-import { products } from "../assets/assets";
+import { createContext, useContext } from "react";
+import { ShopContext } from "./ShopContext"; // Import ShopContext
 
 export const BestSellerContext = createContext();
 
 const BestSellerProvider = ({ children }) => {
+  const { allProducts } = useContext(ShopContext); // Get allProducts from ShopContext
 
-  const bestSellerProducts = products.filter(
+  const bestSellerProducts = allProducts.filter(
     (item) => item.bestseller === true
   );
 
