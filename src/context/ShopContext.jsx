@@ -1,6 +1,6 @@
 import { createContext } from "react";
 import { products as initialProducts } from "../assets/assets.js"; // Import initialProducts from assets.js
-import React, { useState, useEffect } from "react"; // Added useEffect
+import React, { useState, useEffect, useMemo } from "react"; // Added useEffect, useMemo
 
 export const ShopContext = createContext();
 
@@ -21,13 +21,19 @@ const ShopContextProvider = (props) => {
   const [users, setUsers] = useState(initialUsers); // Manage registered users internally, initialized with admin
   const [currentUser, setCurrentUser] = useState(null); // Currently logged-in user
 
+  // Memoize sorted products to avoid re-sorting on every render
+  const sortedProducts = useMemo(() => {
+    // Create a shallow copy before sorting to avoid modifying state directly
+    return [...allProducts].sort((a, b) => (b.date || 0) - (a.date || 0));
+  }, [allProducts]);
+
   // Initialize cart with 0 quantity for all products
   // Assuming product IDs are unique and accessible
   // This is a simplified initialization. In a real app, you might fetch initial cart from backend.
   const initializeCart = () => {
     let cart = {};
     // Assuming all products have an 'id' or '_id'
-    allProducts.forEach(product => { // Use allProducts
+    sortedProducts.forEach(product => { // Use sortedProducts for cart initialization
       cart[product.id || product._id] = 0;
     });
     setCartItems(cart);
@@ -37,7 +43,7 @@ const ShopContextProvider = (props) => {
   // Call initializeCart once on component mount
   useEffect(() => {
     initializeCart();
-  }, [allProducts]); // Re-initialize cart if products change
+  }, [sortedProducts]); // Re-initialize cart if sortedProducts change
 
 
   const addToCart = (itemId, quantityToAdd = 1) => {
@@ -69,7 +75,7 @@ const ShopContextProvider = (props) => {
     const newId = `prod-${allProducts.length + 1}-${Date.now()}`;
     setAllProducts((prevProducts) => [
       ...prevProducts,
-      { ...newProduct, _id: newId }, // Ensure _id is set
+      { ...newProduct, _id: newId, date: Date.now() }, // Add current date for sorting
     ]);
   };
 
@@ -114,7 +120,7 @@ const ShopContextProvider = (props) => {
   };
  
   const value = {
-    allProducts, // Expose allProducts instead of static products
+    allProducts: sortedProducts, // Expose sortedProducts
     cartItems,
     addToCart,
     removeFromCart,
